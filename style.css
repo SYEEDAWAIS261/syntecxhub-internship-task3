@@ -1,0 +1,99 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body { 
+  display: flex; justify-content: center; align-items: center; 
+  min-height: 100vh; 
+  background: radial-gradient(circle, #222 0%, #000 100%); /* Depth background */
+  overflow: hidden;
+}
+
+.gallery-container {
+  position: relative;
+  width: 100%;
+  perspective: 1500px; /* Increased for better 3D depth */
+}
+
+.gallery-box {
+  position: relative;
+  width: 250px;
+  height: 180px;
+  margin: 100px auto;
+  transform-style: preserve-3d;
+  /* Smooth "out-and-in" feel animation */
+  transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.gallery-box span {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  /* 360 / 8 = 45 degrees */
+  
+  transform: rotateY(calc(var(--i) * 45deg)) translateZ(400px);
+  -webkit-box-reflect: below 5px linear-gradient(transparent, transparent, rgba(0,0,0,0.3));
+}
+
+.gallery-box span img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 2px solid rgba(255,255,255,0.1);
+  transition: 0.5s;
+}
+
+/* Hover effect on current image */
+.gallery-box span:hover img {
+  transform: scale(1.1) translateY(-10px);
+  /* border-color: orange; */
+  cursor: pointer;
+}
+
+/* Controls Styling */
+.controls {
+  position: absolute;
+  bottom: -120px;
+  width: 100%;
+  display: flex; justify-content: center; align-items: center;
+  gap: 30px;
+}
+
+button {
+  padding: 12px 25px;
+  cursor: pointer;
+  background: orange;
+  color: white;
+  border: none;
+  font-weight: 600;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(255, 165, 0, 0.3);
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff8c00;
+  transform: scale(1.1);
+}
+
+button:active { transform: scale(0.9); }
+
+.indicators { display: flex; gap: 12px; }
+.dot {
+  width: 10px; height: 10px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.dot.active {
+  background: orange;
+  transform: scale(1.5);
+  box-shadow: 0 0 10px orange;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .gallery-box { width: 180px; height: 130px; }
+  .gallery-box span { transform: rotateY(calc(var(--i) * 45deg)) translateZ(250px); }
+}
